@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "backprop_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反向传播研究室 · 实验笔记 — 一次转动 33 个旋钮的方法</title>
+<meta name="description" content="用 2012 年华盛顿特区共享单车租用的 366 天数据，以气温为唯一输入预测用车量的小型神经网络；在相同条件下比较反向传播、逐个旋钮调整、随机调整三种学习方法的实验笔记。">
+<style>
+:root{--bg:#fbfaf7;--ink:#1d2327;--sub:#5b6670;--line:#e3e0d8;--acc:#d9822b;--acc2:#2f6f8f;--bad:#b0413e;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.kicker{color:var(--acc);font-weight:700;letter-spacing:.04em;font-size:.85rem}
+h1{font-size:1.75rem;line-height:1.3;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2.2em 0 .5em;padding-top:.6em;border-top:1px solid var(--line)}
+.by{color:var(--sub);font-size:.9rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.three{border-left:4px solid var(--acc)}
+.three ol{margin:.2em 0;padding-left:1.2em}
+.note{background:#fff7ec;border:1px solid #f0d9b8}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--sub);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.m b{display:block;font-size:1.05rem} .m span{color:var(--sub);font-size:.85rem}
+.m.win{border-color:var(--acc)}
+svg{width:100%;height:auto;display:block}
+.cap{color:var(--sub);font-size:.85rem;margin-top:4px}
+.eq{font-family:ui-monospace,Menlo,monospace;background:#f3f1ec;border-radius:8px;padding:10px 12px;overflow-x:auto}
+code{background:#f3f1ec;border-radius:4px;padding:0 4px}
+small{color:var(--sub)}
+a{color:var(--acc2)}
+@media (max-width:560px){.grid{grid-template-columns:1fr} h1{font-size:1.45rem}}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="反向传播研究室 · 实验笔记 — 一次转动 33 个旋钮的方法">
+<meta name="dc.title" content="反向传播研究室 · 实验笔记 — 一次转动 33 个旋钮的方法">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="反向传播研究室 · 实验笔记 — 一次转动 33 个旋钮的方法">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<div class="kicker">反向传播研究室 · 实验笔记 00</div>
+<h1>一次转动 33 个旋钮的方法<br><small>— 用共享单车租用 366 天比较反向传播与其他方法</small></h1>
+<p class="by">作者 · 安相善（M-Robo 公司 CEO） · 2026-11 · 讲解篇（由研究室成员主讲）将陆续公开</p>
+
+<div class="box three">
+<b>先看三句话</b>
+<ol>
+<li>神经网络的权重就是<b>旋钮</b>。学习就是转动旋钮，让预测更少出错。</li>
+<li>逐个转动旋钮时，旋钮有多少个就要重新计算多少次。<b>反向传播</b>只需向前一次、向后一次计算，就能一次告诉你每个旋钮的方向和力度。</li>
+<li>用真实数据试验后发现：旋钮少时哪种方法都行，旋钮变多时<b>只剩反向传播</b>。</li>
+</ol>
+</div>
+
+<h2>1. 问题：只看气温，今天会有多少辆自行车被租走？</h2>
+<p>这是华盛顿特区公共自行车<b>2012年366天</b>的记录。平均每天借出5,600辆，最多的一天是2012-09-15（8,714辆）。每个点代表一天。</p>
+<div class="box"><svg id="sc" viewBox="0 0 640 330"></svg>
+<div class="cap">橙色线是用反向传播训练 400 次后神经网络的预测。落在底部孤零零的点是 2012-10-29，飓风桑迪来袭的那天（22 辆）。</div></div>
+<p>从点的分布看，气温升高时用车量先增加，超过 25 °C 后因太热又略有下降。一条直线画不出这种转折，所以我们用能画出转折的小型神经网络。不过训练 400 次的这条线还跟不上炎热天气的下降部分，训练得更久就能追上。</p>
+
+<h2>2. 神经网络：输入 1 → 4 → 4 → 输出 1</h2>
+<p>一个气温输入经过两个隐藏层（每层 4 个节点）得到一个预测输出。隐藏层使用 ReLU（小于 0 取 0，大于 0 原样输出）。要转动的旋钮（权重和偏置）总共 <b>33 个</b>。</p>
+<div class="eq">8 个（输入→隐藏1）+ 20 个（隐藏1→隐藏2）+ 5 个（隐藏2→输出）= 33 个</div>
+
+<h2>3. 转动旋钮的三种方法</h2>
+<div class="grid">
+<div class="m"><b>A. 逐个调整</b><span>轻轻转动一个旋钮，再测一次误差。重复 33 次。每修正一次要计算 34 次。</span></div>
+<div class="m"><b>B. 随机调整</b><span>把所有旋钮随便轻转一下，变好就保留。全凭运气。</span></div>
+<div class="m win"><b>C. 反向传播</b><span>向前 1 次（预测），向后 1 次（分配责任）。每修正一次约计算 2 次。</span></div>
+</div>
+
+<h2>4. 跟着 30 °C 的这一天看一看</h2>
+<p>2012-06-23，气温30.0 °C，实际借出了<b>7,458辆</b>。训练前的神经网络，旋钮是随便摆的，给出的答案是<b>-63辆</b>。错得离谱。</p>
+<p><b>向前（前向传播）</b>：气温穿过各层，经过乘法和加法变成预测值。<br>
+<b>向后（反向传播）</b>：“预测少了7,521辆”这个消息从输出端倒着传回去，分摊每个旋钮应负多少责任。沿途遇到的各种影响要<b>相乘</b>，这就是链式法则。</p>
+<div class="eq">隐藏1的第 2 个节点 → 隐藏2的第 3 个节点 → 输出<br>
+0.346 × (-0.896) = -0.31</div>
+<p>乘积为负，意味着"沿这条路增强信号，预测反而会变小"。因此这条路上的旋钮应向相反方向转。反向传播一次就对全部 33 个旋钮完成这样的计算。</p>
+<div class="box note">验算：用反向传播算出的梯度与逐个转动旋钮算出的梯度做比较，33 个全部一致（最大差值 1e-04）。反向传播不是给出<b>不同的答案</b>，而是<b>以更低的成本给出相同的答案</b>。</div>
+
+<h2>5. 结果：同样的答案，不同的成本</h2>
+<div class="box"><svg id="lc" viewBox="0 0 640 300"></svg>
+<div class="cap">横轴是已用计算量（前向传播次数），纵轴是日均误差（辆）。两种方法每一步的修正效果相同，但逐个调整的方法每一步要计算 34 次。</div></div>
+<table>
+<tr><th>训练 400 次修正后</th><th>平均误差</th><th>已用计算</th><th>耗时</th></tr>
+<tr><td>C. 反向传播</td><td>5,638 → <b>944</b></td><td>约 800 次</td><td>0.033 秒</td></tr>
+<tr><td>A. 逐个调整</td><td>5,638 → 943</td><td>13,600次</td><td>0.304 秒</td></tr>
+</table>
+<p>训练完成的神经网络把30 °C的那一天预测为<b>6,800辆</b>（实际7,458辆）。</p>
+
+<h2>6. 旋钮增多时</h2>
+<p>只增加隐藏层宽度，给三种方法<b>同样的2,000次计算量</b>。数字是每天的平均误差（辆）。</p>
+<table>
+<tr><th>旋钮数</th><th>C. 反向传播</th><th>A. 逐个调整</th><th>B. 随机调整</th></tr>
+<tr><td>33</td><td><b>889</b></td><td>1,424 <small>（修正 58 次）</small></td><td>847</td></tr>
+<tr><td>321</td><td><b>850</b></td><td>2,625 <small>（修正 6 次）</small></td><td>879</td></tr>
+<tr><td>4,353</td><td><b>897</b></td><td>一次也没修正成功</td><td>968</td></tr>
+<tr><td>66,561</td><td><b>867</b></td><td>一次也没修正成功</td><td>990</td></tr>
+</table>
+<div class="box note"><b>坦诚的发现</b> — 在只有 33 个旋钮的小问题上，随机也相当能打（同样预算下赢了 911 次）。因为这是个只要调一个温度就能答对的简单题，靠运气也能碰到。但旋钮越多，随机就越落后，逐个调整的方法也始终没能改进。GPT-3 的旋钮有 1,750 亿个。若用逐个调整，每走一步就需要 1,750 亿次计算，而反向传播仍然只是一次向前、一次向后。</div>
+
+<h2>7. 与原始视频对照</h2>
+<table>
+<tr><th>视频内容</th><th>本实验</th></tr>
+<tr><td style="text-align:left">366 天，华盛顿特区，2012 年</td><td>相同数据（UCI Bike Sharing）</td></tr>
+<tr><td style="text-align:left">30 °C的一天，实际7,458辆</td><td>2012-06-23，7,458辆 — 一致</td></tr>
+<tr><td style="text-align:left">神经网络 1-4-4-1</td><td>相同结构，ReLU</td></tr>
+<tr><td style="text-align:left">平均误差 5,169 → 839</td><td>5,638 → 944（400 次）。初始值取决于最初旋钮的位置。该数据的下限在 830 辆上下</td></tr>
+<tr><td style="text-align:left">链式法则示例：0.83 × 0.36</td><td>视频中神经网络的数值。本实验中为 0.346 × (-0.896)</td></tr>
+</table>
+
+<h2>8. 亲自运行看看</h2>
+<p>代码位于本仓库的 <code>experiments/</code> 中。只需要 Python 和 numpy。</p>
+<div class="eq">python3 experiments/run_experiment.py experiments/day.csv experiments/results.json<br>python3 experiments/scaling.py experiments/day.csv</div>
+
+<h2>出处</h2>
+<p><small>数据：Fanaee-T, H. &amp; Gama, J. (2013). Event labeling combining ensemble detectors and background knowledge. <i>Progress in Artificial Intelligence</i>, 2, 113–127. UCI Machine Learning Repository, Bike Sharing Dataset (CC BY 4.0).<br>
+灵感来源：Datasciencebrain (@datasciencebrain)，《Backpropagation, explained simply》视频（2026）。视频中的数字已用本仓库的代码重新计算确认。<br>
+反向传播：Rumelhart, D. E., Hinton, G. E. &amp; Williams, R. J. (1986). Learning representations by back-propagating errors. <i>Nature</i>, 323, 533–536.</small></p>
+<p class="by">作者 · 安相善（M-Robo 公司 CEO） · <a href="https://github.com/adminmrobo/backprop_lab">github.com/adminmrobo/backprop_lab</a></p>
+</main>
+<script>
+const D={"scatter": [[15.2, 2294], [11.2, 1951], [6.1, 2236], [4.4, 2368], [10.9, 3272], [13.7, 4098], [16.1, 4521], [13.8, 3425], [9.2, 2376], [12.7, 3598], [11.2, 2177], [15.7, 4097], [11.2, 3214], [7.4, 2493], [6.8, 2311], [7.8, 2298], [15.3, 2935], [12.4, 3376], [7.8, 3292], [8.9, 3163], [7.1, 1301], [6.7, 1977], [9.0, 2432], [14.0, 4339], [12.1, 4270], [14.0, 4075], [17.4, 3456], [12.9, 4023], [11.6, 3243], [11.0, 3624], [16.0, 4509], [19.2, 4579], [16.4, 3761], [12.8, 4151], [10.8, 2832], [10.9, 2947], [11.6, 3784], [14.5, 4375], [10.5, 2802], [10.9, 3830], [11.5, 3831], [9.2, 2169], [5.2, 1529], [9.1, 3422], [13.1, 3922], [14.3, 4169], [13.0, 3005], [14.1, 4154], [14.2, 4318], [11.5, 2689], [11.5, 3129], [11.8, 3777], [16.2, 4773], [18.6, 5062], [16.7, 3487], [11.9, 2732], [11.4, 3389], [15.0, 4322], [14.7, 4363], [14.1, 1834], [19.9, 4990], [14.5, 3194], [17.0, 4066], [13.4, 3423], [10.0, 3333], [10.6, 3956], [16.6, 4916], [21.6, 5382], [16.8, 4569], [11.8, 4118], [14.8, 4911], [19.1, 5298], [23.2, 5847], [23.5, 6312], [22.9, 6192], [17.9, 4378], [21.1, 7836], [19.4, 5892], [22.3, 6153], [23.0, 6093], [21.8, 6230], [22.7, 6871], [24.7, 8362], [20.6, 3372], [17.9, 4996], [18.3, 5558], [13.3, 5102], [19.9, 5698], [20.3, 6133], [15.2, 5459], [17.4, 6235], [17.5, 6041], [17.8, 5936], [19.1, 6772], [22.2, 6436], [17.8, 6457], [16.5, 6460], [17.9, 6857], [20.5, 5169], [20.1, 5585], [18.3, 5918], [14.3, 4862], [16.3, 5409], [18.1, 6398], [20.3, 7460], [24.9, 7132], [27.2, 6370], [24.9, 6691], [19.0, 4367], [20.4, 6565], [21.6, 7290], [23.4, 6624], [16.3, 1027], [13.2, 3214], [16.9, 5633], [19.5, 6196], [20.4, 5026], [18.8, 6233], [15.4, 4220], [18.8, 6304], [19.0, 5572], [25.1, 5740], [23.1, 6169], [23.0, 6421], [25.7, 6296], [25.5, 6883], [23.1, 6359], [22.0, 6273], [23.8, 5728], [23.6, 4717], [20.7, 6572], [21.9, 7030], [23.1, 7429], [25.1, 6118], [23.5, 2843], [25.1, 5115], [26.1, 7424], [24.3, 7384], [23.1, 7639], [24.6, 8294], [25.5, 7129], [24.5, 4359], [25.2, 6073], [25.5, 5260], [26.9, 6770], [27.9, 6734], [28.4, 6536], [28.3, 6591], [29.2, 6043], [29.6, 5743], [26.9, 6855], [27.9, 7338], [26.8, 4127], [23.9, 8120], [24.7, 7641], [24.5, 6998], [22.2, 7001], [22.7, 7055], [24.7, 7494], [26.6, 7736], [29.1, 7498], [29.8, 6598], [29.6, 6664], [26.8, 4972], [26.9, 7421], [26.6, 7363], [26.2, 7665], [25.9, 7702], [24.3, 6978], [23.3, 5099], [28.2, 6825], [32.1, 6211], [33.0, 5905], [31.9, 5823], [30.0, 7458], [30.5, 6891], [29.3, 6779], [25.9, 7442], [28.6, 7335], [30.7, 6879], [34.2, 5463], [31.4, 5687], [33.4, 5531], [32.0, 6227], [32.0, 6660], [32.4, 7403], [33.9, 6241], [34.0, 6207], [35.3, 4840], [33.7, 4672], [29.1, 6569], [29.6, 6290], [29.4, 7264], [29.3, 7446], [30.0, 7499], [28.8, 6969], [30.6, 6031], [31.3, 6830], [33.6, 6786], [32.5, 5713], [31.6, 6591], [27.3, 5870], [24.4, 4459], [27.4, 7410], [30.4, 6966], [30.8, 7592], [29.7, 8173], [31.8, 6861], [32.0, 6904], [31.0, 6685], [29.6, 6597], [30.0, 7105], [29.2, 7216], [29.4, 7580], [30.9, 7261], [31.4, 7175], [32.5, 6824], [31.5, 5464], [30.9, 7013], [30.2, 7273], [30.8, 7534], [31.0, 7286], [29.3, 5786], [28.4, 6299], [28.7, 6544], [29.6, 6883], [29.8, 6784], [29.0, 7347], [29.5, 7605], [29.7, 7148], [27.8, 7865], [26.1, 4549], [26.1, 6530], [26.6, 7006], [27.4, 7375], [28.5, 7765], [28.8, 7582], [27.1, 6053], [26.8, 5255], [28.8, 6917], [29.9, 7040], [28.1, 7697], [29.0, 7713], [31.3, 7350], [30.9, 6140], [28.6, 5810], [29.0, 6034], [29.8, 6864], [30.2, 7112], [28.6, 6203], [28.8, 7504], [27.0, 5976], [25.0, 8227], [23.9, 7525], [23.7, 7767], [24.6, 7870], [25.1, 7804], [26.0, 8009], [24.9, 8714], [23.8, 7333], [23.8, 6869], [25.6, 4073], [22.7, 7591], [22.4, 7720], [24.6, 8167], [26.7, 8395], [21.7, 7907], [21.1, 7436], [22.6, 7538], [26.0, 7733], [26.7, 7393], [25.4, 7415], [22.2, 8555], [21.6, 6889], [21.4, 6778], [24.2, 4639], [27.0, 7572], [27.0, 7328], [25.2, 8156], [22.7, 7965], [17.0, 3510], [15.7, 5478], [18.3, 6392], [21.1, 7691], [17.8, 7570], [17.9, 7282], [16.1, 7109], [21.4, 6639], [23.0, 5875], [19.2, 7534], [18.7, 7461], [21.4, 7509], [23.1, 5424], [19.9, 8090], [19.0, 6824], [20.0, 7058], [22.3, 7466], [24.1, 7693], [22.6, 7359], [22.4, 7444], [21.7, 7852], [19.6, 4459], [18.0, 22], [13.0, 1096], [14.7, 5566], [15.0, 5986], [14.6, 5847], [14.1, 5138], [13.4, 5107], [13.1, 5259], [11.5, 5686], [12.1, 5035], [14.4, 5315], [14.8, 5992], [16.0, 6536], [17.3, 6852], [19.9, 6269], [14.1, 4094], [11.9, 5495], [13.2, 5445], [14.1, 5698], [13.3, 5629], [14.0, 4669], [15.6, 5499], [15.3, 5634], [14.5, 5146], [13.9, 2425], [15.1, 3910], [11.4, 2277], [10.1, 2424], [12.8, 5087], [12.0, 3959], [12.2, 5260], [11.5, 5323], [12.2, 5668], [12.2, 5191], [14.2, 4649], [18.6, 6234], [19.5, 6606], [18.0, 5729], [10.5, 5375], [13.2, 5008], [15.6, 5582], [15.8, 3228], [17.9, 5170], [14.5, 5501], [12.2, 5319], [12.1, 5532], [11.5, 5611], [13.3, 5047], [14.9, 3786], [16.1, 4585], [16.8, 5557], [13.6, 5267], [13.5, 4128], [13.4, 3623], [10.9, 1749], [10.1, 1787], [9.5, 920], [11.9, 1013], [10.0, 441], [10.4, 2114], [10.4, 3095], [10.4, 1341], [10.5, 1796], [8.8, 2729]], "fit": [[0, 2248], [2, 2199], [4, 2163], [6, 2160], [8, 2487], [10, 3018], [12, 3532], [14, 4039], [16, 4545], [18, 5051], [20, 5557], [22, 5924], [24, 6143], [26, 6362], [28, 6581], [30, 6800], [32, 7019], [34, 7238], [36, 7457]], "bp": [5638, 1327, 1234, 1204, 1684, 1510, 1412, 1363, 1314, 1269, 1229, 1194, 1167, 1131, 1150, 1188, 1136, 1111, 1093, 1070, 1048, 1043, 1030, 1017, 1007, 995, 990, 988, 979, 975, 972, 970, 964, 958, 952, 946, 942, 941, 944, 945, 944], "fd": [5638, 1327, 1234, 1204, 1683, 1510, 1412, 1363, 1314, 1269, 1229, 1194, 1166, 1132, 1150, 1189, 1136, 1109, 1093, 1069, 1048, 1043, 1030, 1017, 1007, 995, 990, 986, 980, 976, 972, 968, 962, 958, 952, 946, 942, 943, 945, 946, 943], "params": 33};
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function axes(s,W,H,m,xr,yr,xt,yt,xl,yl){
+ const X=v=>m.l+(v-xr[0])/(xr[1]-xr[0])*(W-m.l-m.r), Y=v=>H-m.b-(v-yr[0])/(yr[1]-yr[0])*(H-m.t-m.b);
+ el('line',{x1:m.l,y1:H-m.b,x2:W-m.r,y2:H-m.b,stroke:'#bbb'},s);el('line',{x1:m.l,y1:m.t,x2:m.l,y2:H-m.b,stroke:'#bbb'},s);
+ xt.forEach(v=>{const t=el('text',{x:X(v),y:H-m.b+18,'text-anchor':'middle','font-size':12,fill:'#5b6670'},s);t.textContent=xl(v)});
+ yt.forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:'#eee'},s);const t=el('text',{x:m.l-6,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:'#5b6670'},s);t.textContent=yl(v)});
+ return [X,Y]}
+(function(){const s=document.getElementById('sc'),m={l:46,r:12,t:12,b:30};
+ const [X,Y]=axes(s,640,330,m,[0,37],[0,9000],[5,10,15,20,25,30,35],[0,2000,4000,6000,8000],v=>v+' °C',v=>v?(v/1000)+'k':'0');
+ D.scatter.forEach(p=>el('circle',{cx:X(p[0]),cy:Y(p[1]),r:2.6,fill:'#2f6f8f','fill-opacity':.45},s));
+ el('polyline',{points:D.fit.map(p=>X(p[0])+','+Y(Math.max(p[1],0))).join(' '),fill:'none',stroke:'#d9822b','stroke-width':3},s);})();
+(function(){const s=document.getElementById('lc'),m={l:50,r:12,t:12,b:30},n=D.params+1;
+ const maxX=D.bp.length*10*2*1.0, bpX=D.bp.map((v,i)=>[i*10*2,v]), fdX=D.fd.map((v,i)=>[i*10*n,v]).filter(p=>p[0]<=maxX*4);
+ const xm=Math.max(...fdX.map(p=>p[0]));
+ const [X,Y]=axes(s,640,300,m,[0,xm],[0,6000],[0,Math.round(xm/4),Math.round(xm/2),Math.round(3*xm/4),xm],[0,2000,4000,6000],v=>v.toLocaleString(),v=>v.toLocaleString());
+ el('polyline',{points:fdX.map(p=>X(p[0])+','+Y(p[1])).join(' '),fill:'none',stroke:'#b0413e','stroke-width':2.5},s);
+ el('polyline',{points:bpX.map(p=>X(p[0])+','+Y(p[1])).join(' '),fill:'none',stroke:'#d9822b','stroke-width':3},s);
+ const a=el('text',{x:X(bpX[bpX.length-1][0])+6,y:Y(bpX[bpX.length-1][1])-8,'font-size':13,fill:'#d9822b','font-weight':700},s);a.textContent='反向传播';
+ const b=el('text',{x:X(xm*0.55),y:Y(fdX[Math.floor(fdX.length*0.55)][1])-10,'font-size':13,fill:'#b0413e','font-weight':700},s);b.textContent='逐个调整';})();
+</script>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">汇总本页出现的概念、方法、生物对应、论点与未解问题。可搜索，点击条目查看相邻关系，通过“前往讲解”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同出处下载为文件。可用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV），以及合并多个页面（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:method/backpropagation", "type": "Method", "label": {"ko": "역전파", "en": "Backpropagation", "zh": "反向传播"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "출력의 오차를 누구 책임인가에 따라 거꾸로 나눠 주는 계산.", "zh": "按照每个参数对输出误差的责任大小，把误差逆向分配回去的计算。"}}, {"id": "lab:term/hidden-layer", "type": "Term", "label": {"ko": "은닉층", "en": "hidden layer", "zh": "隐藏层"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "입력과 출력 사이의 층. 입력을 새 좌표(특성)로 바꾼다.", "zh": "位于输入与输出之间的层，把输入转换为新的坐标（特征）。"}}, {"id": "lab:method/relu", "type": "Method", "label": {"ko": "ReLU", "en": "Rectified linear unit"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "0보다 작은 값을 0으로 바꾸는 규칙. f(x) = max(0, x).", "zh": "把小于 0 的值变为 0 的规则。f(x) = max(0, x)。"}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "zh": "梯度"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.", "zh": "变量发生极小变化时损失的变化速率。要降低损失，应沿梯度的反方向修正。"}}, {"id": "lab:topic/backpropagation", "type": "Topic", "label": {"ko": "역전파", "en": "Backpropagation", "zh": "反向传播"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/mlp", "type": "Topic", "label": {"ko": "다층 퍼셉트론", "en": "Multilayer perceptron", "zh": "多层感知机"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/activation-function", "type": "Topic", "label": {"ko": "활성화 함수", "en": "Activation function", "zh": "激活函数"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization", "zh": "微积分与优化数学"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:method/backpropagation", "p": "lab:broader", "o": "lab:topic/backpropagation", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:term/hidden-layer", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/relu", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/backpropagation", "p": "lab:solves", "o": "lab:concept/gradient", "anchor": "#kg", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"역전파 연구실 · 실험 노트 — 손잡이 33개를 한 번에 돌리는 법","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"역전파 연구실 · 실험 노트 — 손잡이 33개를 한 번에 돌리는 법","schema:about":[{"@id":"lab:method/backpropagation"},{"@id":"lab:term/hidden-layer"},{"@id":"lab:method/relu"},{"@id":"lab:concept/gradient"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:method/backpropagation","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"역전파","@language":"ko"},{"@value":"Backpropagation","@language":"en"}],"skos:definition":[{"@value":"출력의 오차를 누구 책임인가에 따라 거꾸로 나눠 주는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/backpropagation"}],"skos:broader":[{"@id":"lab:topic/backpropagation"}],"lab:solves":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:term/hidden-layer","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"은닉층","@language":"ko"},{"@value":"hidden layer","@language":"en"}],"skos:definition":[{"@value":"입력과 출력 사이의 층. 입력을 새 좌표(특성)로 바꾼다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}]},{"@id":"lab:method/relu","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"ReLU","@language":"ko"},{"@value":"Rectified linear unit","@language":"en"}],"skos:definition":[{"@value":"0보다 작은 값을 0으로 바꾸는 규칙. f(x) = max(0, x).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/backpropagation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"역전파","@language":"ko"},{"@value":"Backpropagation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/mlp","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"다층 퍼셉트론","@language":"ko"},{"@value":"Multilayer perceptron","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/activation-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "反向传播研究室 · 实验笔记 — 一次转动 33 个旋钮的方法", "number": "01", "series": "反向传播研究室 · 实验笔记 — 一次转动 33 个旋钮的方法", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/backpropagation", "lab:term/hidden-layer", "lab:method/relu", "lab:concept/gradient"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/backprop_lab/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安相善 (2026). 反向传播研究室 · 实验笔记 — 一次转动 33 个旋钮的方法. 反向传播研究室 · 实验笔记 — 一次转动 33 个旋钮的方法, v1.1.", "title_ko": "역전파 연구실 · 실험 노트 — 손잡이 33개를 한 번에 돌리는 법", "series_ko": "역전파 연구실 · 실험 노트 — 손잡이 33개를 한 번에 돌리는 법", "suggestedCitation_ko": "안상선 (2026). 역전파 연구실 · 실험 노트 — 손잡이 33개를 한 번에 돌리는 법. 역전파 연구실 · 실험 노트 — 손잡이 33개를 한 번에 돌리는 법, v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
